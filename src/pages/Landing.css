@@ -335,3 +335,47 @@
   width: 100%;
 }
 }
+
+.admin-login {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.admin-login [data-amplify-router] {
+    background: #191c20;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.admin-login .amplify-label {
+  color: #ffffff;
+}
+
+.admin-login .amplify-input {
+  color: #ffffff;
+  background: #0f1117;
+}
+
+.admin-login .amplify-input::placeholder {
+  color: #9ca3af;
+}
+
+.admin-login .amplify-button--primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.admin-login .amplify-button--primary:hover {
+  background: #2563eb;
+}
+
+.admin-login .amplify-button--link {
+  color: #60a5fa;
+}
+
+.admin-login .amplify-field-group__control {
+  color: white;
+}

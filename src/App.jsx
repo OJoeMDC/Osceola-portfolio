@@ -23,6 +23,11 @@ function withRefresh(apiFunction) {
   }
 }
 
+async function loadProjects() {
+    const data = await fetchProjects();
+    setProjects(data);
+}
+
 useEffect(() => {
   console.log("Fetch is running");
    loadProjects();

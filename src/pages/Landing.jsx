@@ -19,7 +19,11 @@ export default function Landing({ isAdmin, projects, setProjects, deleteProject,
   }
 
   if (isAdmin && authStatus !== "authenticated") { 
-    return <Authenticator hideSignUp />;
+    return (
+      <div className="admin-login">
+        <Authenticator hideSignUp />
+      </div>
+    ) 
   }
 
   const onDrop = async (position) => {
