@@ -4,7 +4,7 @@ import "./App.css";
 import Layout from "./Layout" ;
 import Landing from './pages/Landing';
 import { fetchAuthSession } from "aws-amplify/auth";
-import { deleteProject, addProject, editProject, reorderProjects, fetchProjects } from "./api/projects";
+import { deleteProject, addProject, editProject, reorderProjects, fetchProjects } from "./api/project-hooks";
 
 export const API_URL = import.meta.env.VITE_API_URL;
 
@@ -16,14 +16,11 @@ const originalList = useRef([]);
 const [activeCard, setActiveCard] = useState(null);
 const [editingProject, setEditingProject] = useState(null);
   
-async function loadProjects() {
-  const data = await fetchProjects();
-  setProjects(data);
-}
-
-async function handleAddProject(project) {
-  await addProject(project);
-  await loadProjects();
+function withRefresh(apiFunction) {
+  return async (...args) => {
+    await apiFunction(...args);
+    await loadProjects();
+  }
 }
 
 useEffect(() => {
@@ -42,11 +39,11 @@ useEffect(() => {
                 isAdmin={false}
                 projects={projects}
                 setProjects={setProjects}
-                deleteProject={deleteProject}
-                addProject={handleAddProject}
+                deleteProject={withRefresh(deleteProject)}
+                addProject={withRefresh(addProject)}
                 setEditingProject={setEditingProject}
                 editingProject={editingProject}
-                editProject={editProject}
+                editProject={withRefresh(editProject)}
                 activeCard={activeCard}
                 setActiveCard={setActiveCard}
                 originalList={originalList}
@@ -58,11 +55,11 @@ useEffect(() => {
                 isAdmin={true}
                 projects={projects} 
                 setProjects={setProjects} 
-                deleteProject={deleteProject} 
-                addProject={handleAddProject} 
+                deleteProject={withRefresh(deleteProject)}
+                addProject={withRefresh(addProject)}
                 setEditingProject={setEditingProject} 
                 editingProject={editingProject} 
-                editProject={editProject}
+                editProject={withRefresh(editProject)}
                 reorderProjects={reorderProjects}
                 activeCard={activeCard}
                 setActiveCard={setActiveCard}
