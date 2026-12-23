@@ -186,3 +186,10 @@ body.modal-open {
   justify-content: center;
   gap: 24px;
 }
+
+.featured-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
