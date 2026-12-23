@@ -20,6 +20,12 @@ const [editingProject, setEditingProject] = useState(null);
   ///////////////
   /* API Stuff */
   ///////////////
+
+  //Get Token
+  async function getToken() {
+    const session = await fetchAuthSession();
+    return session.tokens?.accessToken?.toString();
+}
   
   // GET
   async function fetchProjects() {
@@ -47,6 +53,8 @@ const [editingProject, setEditingProject] = useState(null);
   
   // DELETE
   async function deleteProject(projectID) {
+    const token = await getToken();
+
     await fetch(`${API_URL}/projects/${projectID}`, {
       method: "DELETE",
       headers: {
@@ -59,6 +67,8 @@ const [editingProject, setEditingProject] = useState(null);
 
     // Add Projects
   async function addProject(project) {
+    const token = await getToken();
+
     await fetch(`${API_URL}/projects`, {
       method: "POST",
       headers: {
@@ -73,6 +83,8 @@ const [editingProject, setEditingProject] = useState(null);
 
     //EDIT
     async function editProject(projectID, updatedProject) {
+      const token = await getToken();
+
       await fetch(`${API_URL}/projects/${projectID}`, {
         method: "PUT",
         headers: {
