@@ -1,7 +1,10 @@
-import { useState } from "react";
-import { useEffect } from "react";
-import "./CreateProject.css";
+//Library Imports
+import { useState, useEffect } from "react";
 import { useAuthenticator } from "@aws-amplify/ui-react";
+import Select from "react-select";
+
+//CSS Import
+import "./CreateProject.css";
 
 export default function CreateProject({ addProject, editProject, editingProject, setEditingProject, isAdmin }) {
   const [showForm, setShowForm] = useState(false);
@@ -134,21 +137,10 @@ useEffect(() => {
   "TypeScript",
   "Rust"
 ];
-
-// Handle skill checkbox toggle
-  function handleSkillToggle(skill) {
-  if (formData.skills.includes(skill)) {
-    setFormData({
-      ...formData,
-      skills: formData.skills.filter((s) => s !== skill),
-    });
-  } else {
-    setFormData({
-      ...formData,
-      skills: [...formData.skills, skill],
-    });
-  }
-}
+const skillOptions = skillsList.map(skill => ({
+  value: skill,
+  label: skill
+}));
 
 
 
@@ -157,6 +149,8 @@ useEffect(() => {
 ///////////////
 
 // Render the button and modal form
+console.log("Skill options:", skillOptions);
+console.log("Selected skills:", formData.skills);
   return (
     <>
     <div className='admin-buttons'>
@@ -213,18 +207,24 @@ useEffect(() => {
               <p>Select Skills:</p>
               <div className="skills-container">
 
-                {skillsList.map((skill) => (
-                  <label key={skill} className={formData.skills.includes(skill) ? "selected" : ""}>
-                    <input
-                      type="checkbox"
-                      checked={formData.skills.includes(skill)}
-                      onChange={() => handleSkillToggle(skill)}
-                    />
-                    {skill}
-                  </label>
-                ))}
+                {/* Project Skill Selector */}
+                <Select
+                classNamePrefix='skill-select'
+                isMulti
+                options={skillOptions}
+                value={skillOptions.filter(option =>
+                  formData.skills.includes(option.value)
+                )}
+                onChange={selected => setFormData(prev => ({
+                  ...prev,
+                  skills: selected.map(option => option.value)
+                }))}
+                closeMenuOnSelect={false}
+                placeholder="Select Skills..."
+                />
               </div>
 
+              {/* Project Scope Type Selector */}
               <select
                 name="type"
                 value={formData.type}

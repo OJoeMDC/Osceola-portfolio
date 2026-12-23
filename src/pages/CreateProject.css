@@ -71,6 +71,44 @@
   color: white;
 }
 
+.skill-select__control {
+    background-color: #24282e !important;
+    border: 1px solid #444 !important;
+    border-radius: 8px !important;
+}
+
+.skill-select__menu {
+    background-color: #24282e !important;
+    color: white !important;
+}
+
+.skill-select__option {
+    background-color: transparent !important;
+    color: white !important;
+    cursor: pointer;
+}
+
+.skill-select__option--is-focused {
+  background-color: #383e47 !important;
+}
+
+.skill-select__multi-value {
+  background-color: #383e47 !important;
+  border-radius: 4px !important;
+}
+
+.skill-select__multi-value__label {
+  color: white !important;
+}
+
+.skill-select__multi-value__remove {
+  color: #ccc;
+}
+
+.skill-select__input-container {
+  color: white !important;
+}
+
 
 
 /* Textarea size */
