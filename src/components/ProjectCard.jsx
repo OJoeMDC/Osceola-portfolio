@@ -6,9 +6,9 @@ import { FaGithub } from "react-icons/fa";
 export default function ProjectCard({ project, isAdmin, index, setActiveCard, setEditingProject, deleteProject }) {
     return (
                 <article 
-                    className="project-card" 
+                    className={`project-card ${isAdmin ? "draggable" : ""}`}
                     key={index}
-                    draggable
+                    draggable={isAdmin}
                     onDragStart={() => setActiveCard(index)}
                     onDragEnd={() => setActiveCard(null)}
                     >

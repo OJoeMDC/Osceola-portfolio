@@ -10,7 +10,9 @@
 
   display: flex;
   flex-direction: column;
+}
 
+.project-card.draggable {
   cursor: grab;
 }
 
