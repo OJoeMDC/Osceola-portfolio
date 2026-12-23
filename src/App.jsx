@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import "./App.css";
 import Layout from "./Layout" ;
 import Landing from './pages/Landing';
+import { fetchAuthSession } from "aws-amplify/auth";
 
 function App() {
 const [projects, setProjects] = useState([]);
@@ -13,31 +14,44 @@ const [editingProject, setEditingProject] = useState(null);
   /* API Stuff */
   ///////////////
   const API = "https://26kaqiv1q8.execute-api.us-east-1.amazonaws.com/prod";
+
+
+  //Get API Token
+  async function getToken() {
+    const session = await fetchAuthSession();
+    return session.tokens?.accessToken?.toString();
+}
   
-  // GET
+  // GET Projects
   async function fetchProjects() {
     const res = await fetch(`${API}/projects`);
     const data = await res.json();
     setProjects(data);
   }
   
-  ////////////
-  // DELETE //
-  ////////////
+  // DELETE
   async function deleteProject(projectID) {
+    const token = await getToken();
+
     await fetch(`${API}/projects/${projectID}`, {
       method: "DELETE",
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
     });
   
     fetchProjects(); // Refresh project list after deleting project
   }
 
-    // POST
+    // Add Projects
   async function addProject(project) {
+    const token = await getToken();
+
     await fetch(`${API}/projects`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
       },
       body: JSON.stringify(project),
     });
@@ -47,10 +61,13 @@ const [editingProject, setEditingProject] = useState(null);
 
     //EDIT
     async function editProject(projectID, updatedProject) {
+      const token = await getToken();
+
       await fetch(`${API}/projects/${projectID}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
         },
         body: JSON.stringify(updatedProject),
       });

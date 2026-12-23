@@ -1,9 +1,22 @@
 import CreateProject from "./CreateProject";
+import { Authenticator, useAuthenticator } from '@aws-amplify/ui-react';
+import "@aws-amplify/ui-react/styles.css";
 import "./Landing.css"
 
 const categories = ["Front-End", "Back-End", "Full-Stack"];
 
 export default function Landing({ isAdmin, projects, setProjects, deleteProject, addProject, setEditingProject, editingProject, editProject }) {
+  const{ authStatus, signOut } = useAuthenticator(
+    context => [context.authStatus]
+  );
+
+  if (isAdmin && authStatus === "configuring") {
+    return <p>Loading...</p>;
+  }
+
+  if (isAdmin && authStatus !== "authenticated") { 
+    return <Authenticator hideSignUp />;
+  }
 
   return(
     <main className="portfolio-page">
@@ -65,6 +78,9 @@ export default function Landing({ isAdmin, projects, setProjects, deleteProject,
               editProject={editProject} 
               setEditingProject={setEditingProject} 
               />}
+              {isAdmin && 
+               <button onClick={signOut}>Logout</button>
+              }
 
       <section className="section-container projects" id="projects">
         <div className="section-heading">
