@@ -23,7 +23,7 @@ const [activeCard, setActiveCard] = useState(null);
 const [editingProject, setEditingProject] = useState(null);
 
 //Toast msg variables
-  const [message, setMessage] = useState('test message');
+  const [message, setMessage] = useState('');
   const [toastKey, setToastkey] = useState(false);
 
    //Set the message and a timer for a toast when an action happens
