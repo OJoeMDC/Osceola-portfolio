@@ -1,5 +1,8 @@
 import './ProjectCard.css';
 
+import { ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+
 export default function ProjectCard({ project, isAdmin, index, setActiveCard, setEditingProject, deleteProject }) {
     return (
                 <article 
@@ -32,6 +35,7 @@ export default function ProjectCard({ project, isAdmin, index, setActiveCard, se
                             <div>{project.liveDemo !== "" && 
                             (
                                 <a href={project.liveDemo.startsWith('http') ? project.liveDemo : `https://${project.liveDemo}`} target="_blank" rel="noopener noreferrer"> {/* checks if it has HTTP and adds HTTPS if it doesn't*/}
+                                <ExternalLink className='react-icon' size={14}/>
                                 Live Demo
                                 </a>
                             )}
@@ -40,6 +44,7 @@ export default function ProjectCard({ project, isAdmin, index, setActiveCard, se
                             <div>{project.github !== "" && 
                             (
                                 <a href={project.github.startsWith('http') ? project.github : `https://${project.github}`} target="_blank" rel="noopener noreferrer"> {/* Also opens in new tab, and doesnt allow the new tab to access origin tab */}
+                                <FaGithub className='react-icon' size={12}/>
                                 GitHub
                                 </a>
                             )}

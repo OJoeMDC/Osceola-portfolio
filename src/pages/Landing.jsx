@@ -1,11 +1,17 @@
-import CreateProject from "./CreateProject";
+//Dependencies
 import { Authenticator, useAuthenticator } from '@aws-amplify/ui-react';
 import "@aws-amplify/ui-react/styles.css";
+
+//CSS Import
 import "./Landing.css"
+
+//Components Import
+import CreateProject from "./CreateProject";
 import Projects from '../components/Projects.jsx';
 import Hero from '../components/Hero.jsx'
 import Skills from '../components/Skills.jsx'
 import Contact from "../components/Contact.jsx";
+import ProjectsDrawer from "../components/ProjectsDrawer.jsx";
 
 const categories = ["Front-End", "Back-End", "Full-Stack", "Cloud", "DevOps", "Network Automation"];
 
@@ -75,6 +81,9 @@ export default function Landing({ isAdmin, projects, setProjects, deleteProject,
         setActiveCard={setActiveCard}
         onDrop={onDrop}
       />
+
+      
+      <ProjectsDrawer projects={projects} />
 
 
     {/* Skills Section */}

@@ -1,13 +1,16 @@
+//CSS Import
 import './Projects.css';
+
+//Component Imports
 import ProjectCard from './ProjectCard.jsx';
-import React from 'react';
 import DropArea from './DropArea.jsx'
+import ProjectsDrawer from './ProjectsDrawer.jsx';
 
 export default function Projects({ CreateProject, isAdmin, projects, addProject, setProjects, deleteProject, setEditingProject, editingProject, editProject, setActiveCard, onDrop }) {
 
 
     return (
-        <>
+        <div className='project-board-container'>
                 {isAdmin && <CreateProject 
                 addProject={addProject} 
                 editingProject={editingProject} 
@@ -43,8 +46,9 @@ export default function Projects({ CreateProject, isAdmin, projects, addProject,
                         </div>
                         ))
                     )}
+
                 </div>
             </section>
-        </>
+        </div>
     )
 }
