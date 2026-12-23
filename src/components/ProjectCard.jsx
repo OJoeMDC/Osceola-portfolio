@@ -4,6 +4,9 @@ import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
 export default function ProjectCard({ project, isAdmin, index, setActiveCard, setEditingProject, deleteProject }) {
+    const typeList = Array.isArray(project.type)
+    ? project.type
+    : [project.type];
     return (
                 <article 
                     className={`project-card ${isAdmin ? "draggable" : ""}`}
@@ -15,10 +18,17 @@ export default function ProjectCard({ project, isAdmin, index, setActiveCard, se
 
 
                     <div className="project-topline">
-                        <div>
-                        <p>{project.type}</p>
-                        <h3>{project.title}</h3>
+                        <div className='project-topline-header'>
+                            <div className='project-type-list'>
+                                {typeList.map(type => (
+                                    <span key={type} className='type-tag'>
+                                        {type}
+                                    </span>
+                                ))}
+                            </div>
+                            <h3>{project.title}</h3>
                         </div>
+
                         <span>{Number(project.progress) >= 100 ? "Complete" : "In Progress"}</span>
                     </div>
                     <p className="project-description">{project.description}</p>

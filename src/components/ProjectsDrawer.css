@@ -63,7 +63,11 @@
 }
 
 .small-project-type {
-    color: var(--textEyebrow)
+    color: var(--textEyebrow);
+    background: #062a5738;
+    border-radius: 6px;
+    padding: 2px;
+    border: 1px solid var(--borderColor);
 }
 
 .small-project-progress {

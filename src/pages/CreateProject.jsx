@@ -39,7 +39,7 @@ export default function CreateProject({ addProject, editProject, editingProject,
     description: "",
     progress: "",
     skills: [],
-    type: "",
+    type: [],
     liveDemo: "",
     github: "",
     featured: false,
@@ -52,7 +52,9 @@ export default function CreateProject({ addProject, editProject, editingProject,
     description: editingProject.description ||  "",
     progress: editingProject.progress || "",
     skills: editingProject.skills || [],
-    type: editingProject.type || "",
+    type: Array.isArray(editingProject.type)
+      ? editingProject.type
+      : editingProject.type ? [editingProject.type] : [],
     liveDemo: editingProject.liveDemo || "",
     github: editingProject.github || "",
     featured: editingProject.featured ?? false,
@@ -98,7 +100,7 @@ export default function CreateProject({ addProject, editProject, editingProject,
       description: "",
       progress: "",
       skills: [],
-      type: "",
+      type: [],
       liveDemo: "",
       github: "",
       featured: false,
@@ -109,6 +111,20 @@ export default function CreateProject({ addProject, editProject, editingProject,
       setEditingProject(null);
     }
   }
+
+  const categories = [
+    "Cloud",
+    "Dev-Ops",
+    "Front-End",
+    "Back-End",
+    "Full-Stack",
+    "Network Automation"
+  ];
+
+  const categoryOptions = categories.map(category => ({
+    value: category,
+    label: category
+}));
 
 
 // List of skills for checkbox options
@@ -229,19 +245,21 @@ console.log("Selected skills:", formData.skills);
               </div>
 
               {/* Project Scope Type Selector */}
-              <select
+              <Select
+              classNamePrefix='skill-select'
+                isMulti
                 name="type"
-                value={formData.type}
-                onChange={handleChange}
-              >
-              <option value="">Select Type</option>
-              <option value="Front-End">Front-End</option>
-              <option value="Back-End">Back-End</option>
-              <option value="Full-Stack">Full-Stack</option>
-              <option value="Cloud">Cloud</option>
-              <option value="DevOps">DevOps</option>
-              <option value="Design">Design</option>
-            </select>
+                options={categoryOptions}
+                value={categoryOptions.filter(option => 
+                  formData.type.includes(option.value)
+                )}
+                onChange={selected => setFormData(prev => ({
+                  ...prev,
+                  type: selected.map(option => option.value)
+                }))}
+                closeMenuOnSelect={false}
+                placeholder="Select Categories..."
+            />
 
             <input
               name="liveDemo"

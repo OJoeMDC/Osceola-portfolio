@@ -71,3 +71,9 @@
 .react-icon {
   margin: 0 4px 0 4px;
 }
+
+.project-type-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

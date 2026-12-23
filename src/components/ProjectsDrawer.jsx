@@ -41,7 +41,13 @@ export default function ProjectsDrawer({ projects, editingProject, setEditingPro
                             </div>
 
                             <div className='small-card-details'>
-                                <p className='small-project-type'>{project.type}</p>
+                                <div className='project-type-list'>
+                                    {project.type.map(type => (
+                                        <span key={type} className='small-project-type'>
+                                            {type}
+                                        </span>
+                                    ))}
+                                </div>
                                 <span className='small-project-progress'>{Number(project.progress) >= 100 ? "Complete" : "In Progress"}</span>
                             </div>
 
