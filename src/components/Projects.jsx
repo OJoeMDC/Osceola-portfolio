@@ -7,7 +7,7 @@ import DropArea from './DropArea.jsx'
 import ProjectsDrawer from './ProjectsDrawer.jsx';
 
 export default function Projects({ CreateProject, isAdmin, projects, addProject, setProjects, deleteProject, setEditingProject, editingProject, editProject, setActiveCard, onDrop }) {
-
+const featuredProjects = projects.filter(project => project.featured === true);
 
     return (
         <div className='project-board-container'>
@@ -31,7 +31,7 @@ export default function Projects({ CreateProject, isAdmin, projects, addProject,
                     {projects.length === 0 ? (
                         <p>No Projects Found</p>
                     ) : ( 
-                        projects.map((project, index) => (
+                        featuredProjects.map((project, index) => (
                         <div>
                             <DropArea onDrop={() => onDrop(index)} />
                             <ProjectCard

@@ -9,7 +9,9 @@ import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
-export default function ProjectsDrawer({ projects }) {
+
+
+export default function ProjectsDrawer({ projects, editingProject, setEditingProject, isAdmin }) {
     const [drawerOpen, setDrawerOpen] = useState(false);
 
     return(
@@ -30,7 +32,10 @@ export default function ProjectsDrawer({ projects }) {
                     <p>No Projects Found</p>
                 ) : (
                     projects.map((project, index) => (
-                        <div className='small-project-card' key={index}>
+                        <div 
+                        className='small-project-card' 
+                        key={index}
+                        onClick={() => { if (isAdmin) {setEditingProject(project)} } }>
                             <div className='small-card-title-container'>
                                 <h3 className='small-card-title'>{project.title}</h3>
                             </div>

@@ -28,24 +28,6 @@ export default function CreateProject({ addProject, editProject, editingProject,
 }, [showForm]);
 
 
-useEffect(() => {
-  if (editingProject) {
-    setFormData({
-    title: editingProject.title || "",
-    description: editingProject.description ||  "",
-    progress: editingProject.progress || "",
-    skills: editingProject.skills || [],
-    type: editingProject.type || "",
-    liveDemo: editingProject.liveDemo || "",
-    github: editingProject.github || "",
-    });
-
-    console.log("Editing project:", editingProject);
-    console.log("Loaded skills:", editingProject.skills);
-    setShowForm(true);
-  }
-}, [editingProject]);
-
 
 ////////////////
 /* Form Stuff */
@@ -60,7 +42,27 @@ useEffect(() => {
     type: "",
     liveDemo: "",
     github: "",
+    featured: false,
   });
+
+  useEffect(() => {
+  if (editingProject) {
+    setFormData({
+    title: editingProject.title || "",
+    description: editingProject.description ||  "",
+    progress: editingProject.progress || "",
+    skills: editingProject.skills || [],
+    type: editingProject.type || "",
+    liveDemo: editingProject.liveDemo || "",
+    github: editingProject.github || "",
+    featured: editingProject.featured ?? false,
+    });
+
+    console.log("Editing project:", editingProject);
+    console.log("Loaded skills:", editingProject.skills);
+    setShowForm(true);
+  }
+}, [editingProject]);
 
   // Handle input changes
   function handleChange(e) {
@@ -81,6 +83,7 @@ useEffect(() => {
       type: formData.type,
       liveDemo: formData.liveDemo,
       github: formData.github,
+      featured: formData.featured,
     };
 
 
@@ -98,6 +101,7 @@ useEffect(() => {
       type: "",
       liveDemo: "",
       github: "",
+      featured: false,
     });
 
     setShowForm(false);
@@ -252,6 +256,18 @@ console.log("Selected skills:", formData.skills);
               value={formData.github}
               onChange={handleChange}
             />
+
+            <label className="featured-checkbox">
+              <input
+                  type="checkbox"
+                  checked={formData.featured}
+                  onChange={e => setFormData(prev => ({
+                      ...prev,
+                      featured: e.target.checked
+                  }))}
+              />
+              Featured Project
+            </label>
 
             <button 
             type="submit" 

@@ -22,6 +22,7 @@
 .project-card:hover {
   transform: translateY(-3px);
   border-color: var(--colorMain);
+  z-index: auto;
 }
 
 .project-buttons button {

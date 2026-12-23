@@ -33,30 +33,36 @@ export default function Landing({ isAdmin, projects, setProjects, deleteProject,
   }
 
   const onDrop = async (position) => {
-        originalList.current= [...projects];
-        console.log(`${activeCard} is going to be placed at ${position}`)
+      originalList.current = [...projects];
 
-        if(activeCard == null || activeCard === undefined) return;
+      if (activeCard == null) return;
 
-        const projectToMove = projects[activeCard];
-        console.log(activeCard);
-        const updatedProjects = projects.filter((project, index) => index !== activeCard)
-        console.log(updatedProjects);
+      const featuredProjects = projects.filter(project => project.featured);
+      const nonFeaturedProjects = projects.filter(project => !project.featured);
 
-        updatedProjects.splice(position, 0, {
+      const projectToMove = featuredProjects[activeCard];
+
+      const updatedProjects = featuredProjects.filter(
+          (project, index) => index !== activeCard
+      );
+
+      if (activeCard < position) position--;
+
+      updatedProjects.splice(position, 0, {
           ...projectToMove
-        })
+      });
 
-        try {
-          setProjects(updatedProjects);
-          await reorderProjects(updatedProjects);
-          console.log(projects);
-          console.log("Projects reordered successfully");
-        } catch (err) {
+      // Add the non-featured projects back
+      const finalProjects = [...updatedProjects, ...nonFeaturedProjects];
+
+      try {
+          setProjects(finalProjects);
+          await reorderProjects(finalProjects);
+      } catch (err) {
           setProjects(originalList.current);
           console.error("Failed to reorder projects:", err);
-        }
-    };
+      }
+  };
 
   return(
     <main id= 'top' className="portfolio-page">
@@ -83,7 +89,12 @@ export default function Landing({ isAdmin, projects, setProjects, deleteProject,
       />
 
       
-      <ProjectsDrawer projects={projects} />
+      <ProjectsDrawer 
+      projects={projects}
+      editingProject={editingProject}
+      setEditingProject={setEditingProject}
+      isAdmin={isAdmin}
+       />
 
 
     {/* Skills Section */}

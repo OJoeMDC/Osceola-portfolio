@@ -67,7 +67,7 @@ export async function addProject(project) {
 export async function editProject(projectID, updatedProject) {
       const token = await getToken();
 
-      await fetch(`${API_URL}/projects/${projectID}`, {
+      const res = await fetch(`${API_URL}/projects/${projectID}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -75,9 +75,10 @@ export async function editProject(projectID, updatedProject) {
         },
         body: JSON.stringify(updatedProject),
       });
-      
-      setEditingProject(null);
-      fetchProjects();
+
+      if (!res.ok) {
+        throw new Error("Failed to update project");
+      }
     }
 
     //REORDER PROJECTS
