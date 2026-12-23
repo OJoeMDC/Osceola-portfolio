@@ -20,6 +20,12 @@ async function loadProjects() {
   const data = await fetchProjects();
   setProjects(data);
 }
+
+async function handleAddProject(project) {
+  await addProject(project);
+  await loadProjects();
+}
+
 useEffect(() => {
   console.log("Fetch is running");
    loadProjects();
@@ -37,7 +43,7 @@ useEffect(() => {
                 projects={projects}
                 setProjects={setProjects}
                 deleteProject={deleteProject}
-                addProject={addProject}
+                addProject={handleAddProject}
                 setEditingProject={setEditingProject}
                 editingProject={editingProject}
                 editProject={editProject}
