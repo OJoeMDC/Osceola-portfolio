@@ -7,7 +7,7 @@ import Hero from '../components/Hero.jsx'
 import Skills from '../components/Skills.jsx'
 import Contact from "../components/Contact.jsx";
 
-const categories = ["Front-End", "Back-End", "Full-Stack"];
+const categories = ["Front-End", "Back-End", "Full-Stack", "Cloud", "DevOps", "Network Automation"];
 
 export default function Landing({ isAdmin, projects, setProjects, deleteProject, addProject, setEditingProject, editingProject, editProject, activeCard, setActiveCard, reorderProjects, originalList }) {
   const{ authStatus, signOut } = useAuthenticator(

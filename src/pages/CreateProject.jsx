@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { useEffect } from "react";
 import "./CreateProject.css";
+import { useAuthenticator } from "@aws-amplify/ui-react";
 
-export default function CreateProject({ addProject, editProject, editingProject, setEditingProject }) {
+export default function CreateProject({ addProject, editProject, editingProject, setEditingProject, isAdmin }) {
   const [showForm, setShowForm] = useState(false);
+  const { authStatus, signOut } = useAuthenticator(
+    context => [context.authStatus]
+);
 
 
 // Add/remove class to body to prevent background scroll when modal is open
@@ -140,9 +144,18 @@ useEffect(() => {
 // Render the button and modal form
   return (
     <>
-    <button onClick={() => setShowForm(true)}>
-      Create New Project
-    </button>
+    <div className='admin-buttons'>
+      <button onClick={() => setShowForm(true)}>
+        Create New Project
+      </button>
+
+      {/* Logout Button */}
+      {isAdmin && (
+        <button onClick={signOut}>
+            Logout
+        </button>
+      )}
+    </div>
 
     {showForm && (
       <div className="modal-overlay" onClick={() => setShowForm(false)}>
@@ -225,7 +238,12 @@ useEffect(() => {
               onChange={handleChange}
             />
 
-            <button type="submit">{editingProject ? "Submit" : "Create Project"}</button>
+            <button 
+            type="submit" 
+            onClick={(() => {console.log("Project Create Clicked")})}
+            >
+              {editingProject ? "Submit" : "Create Project"}
+            </button>
           </form>
         </div>
       </div>

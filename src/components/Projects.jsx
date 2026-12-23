@@ -13,6 +13,7 @@ export default function Projects({ CreateProject, isAdmin, projects, addProject,
                 editingProject={editingProject} 
                 editProject={editProject} 
                 setEditingProject={setEditingProject} 
+                isAdmin={isAdmin}
                 />}
 
             <section className="section-container projects" id="projects">
