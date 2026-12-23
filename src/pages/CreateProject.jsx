@@ -118,6 +118,21 @@ useEffect(() => {
   "Next.js",
   "Nest.js",
   "SQL",
+  "Python",
+  "Linux",
+  "REST API",
+  "Ansible",
+  "Terraform",
+  "EC2",
+  "CloudWatch",
+  "CI/CD",
+  "Git",
+  "Docker",
+  "SQLite",
+  "JWT",
+  "VPC",
+  "TypeScript",
+  "Rust"
 ];
 
 // Handle skill checkbox toggle
