@@ -9,7 +9,7 @@ export default function FocusCard({ projects, categories }) {
                 {categories.map((category) => (
                     <div className="category-item" key={category}>
                     <span>{category}</span>
-                    <span>{projects.filter((project) => project.type === category).length} project</span>
+                    <span>{projects.filter((project) => project.type.includes(category)).length} project</span>
                     </div>
                 ))}
                 <div className="category-item experience">
