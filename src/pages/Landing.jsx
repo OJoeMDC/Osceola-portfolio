@@ -13,7 +13,7 @@ import Skills from '../components/Skills.jsx'
 import Contact from "../components/Contact.jsx";
 import ProjectsDrawer from "../components/ProjectsDrawer.jsx";
 
-const categories = ["Front-End", "Back-End", "Full-Stack", "Cloud", "DevOps", "Network Automation"];
+const categories = ["Front-End", "Back-End", "Full-Stack", "Cloud", "Dev-Ops", "Network Automation"];
 
 export default function Landing({ isAdmin, projects, setProjects, deleteProject, addProject, setEditingProject, editingProject, editProject, activeCard, setActiveCard, reorderProjects, originalList }) {
   const{ authStatus, signOut } = useAuthenticator(
