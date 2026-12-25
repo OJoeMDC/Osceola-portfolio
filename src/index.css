@@ -1,4 +1,45 @@
 :root {
+--secondaryBg: #f1f5f9;
+--colorMain: #2563eb;
+--textMain: #1e293b;
+--textEyebrow: #2563eb;
+
+--buttonText: #ffffff;
+
+--skillBg: #f1f5f9;
+--skillText: #475569;
+
+--categoryBg: #eff6ff;
+--categoryText: #2563eb;
+
+--mainBg: #ffffff;
+--borderColor: #e2e8f0;
+--borderSecondary: #2563eb;
+
+--bodyBg: #f8fafc;
+--subtext: #64748b;
+
+--cardColor: #ffffff;
+
+--aHover: #1d4ed8;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+[data-theme="dark"] {
+  /* Dark Theme */
   --secondaryBg: #444;
   --colorMain: #3b82f6;
   --textMain: #ddd;
@@ -15,19 +56,16 @@
 
   --aHover: #93c5fd;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Button */
+  --buttonText: #ffffff;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Skill Badges */
+  --skillBg: #252830;
+  --skillText: #cbd5e1;
+
+  /* Category Badges */
+  --categoryBg: #172554;
+  --categoryText: #93c5fd;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -119,4 +157,11 @@ code {
   border-color: var(--colorMain);
   z-index: auto;
   cursor: pointer;
+}
+
+.skill-tag {
+    color: var(--skillText);
+    background: var(--skillBg);
+    border-radius: 6px;
+    padding: 2px;
 }

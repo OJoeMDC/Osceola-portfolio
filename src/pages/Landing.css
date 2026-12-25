@@ -53,7 +53,7 @@
   padding: 12px 20px;
   border: 1px solid var(--borderColor);
   border-radius: 12px;
-  color: var(--textMain);
+  color: var(--buttonText);
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -215,7 +215,7 @@
   background-color: var(--colorMain);
   padding: 10px 16px;
   border-radius: 10px;
-  color: var(--textMain);
+  color: var(--buttonText);
   text-decoration: none;
 }
 

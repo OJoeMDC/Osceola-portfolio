@@ -26,6 +26,7 @@
 .projectsdrawer-title {
     text-align: left;
     margin: 24px;
+    color: var(--textMain);
 }
 
 .projectsdrawer-header-icon {
@@ -45,6 +46,13 @@
     opacity: 1;
 }
 
+.skill-tag-list {
+font-size: small;
+margin: 6px 0 6px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
 .small-project-card {
     margin: 12px;
@@ -63,11 +71,10 @@
 }
 
 .small-project-type {
-    color: var(--textEyebrow);
-    background: #062a5738;
+    color: var(--categoryText);
+    background: var(--categoryBg);
     border-radius: 6px;
-    padding: 2px;
-    border: 1px solid var(--borderColor);
+    padding: 3px 8px;
 }
 
 .small-project-progress {

@@ -52,9 +52,9 @@ export default function ProjectsDrawer({ projects, editingProject, setEditingPro
                             </div>
 
                             <div className='small-card-footer'>
-                                <div className="small-skill-list">
+                                <div className="skill-tag-list">
                                     {project.skills.map((item) => (
-                                    <span key={item} className='small-skill'>{item}</span>
+                                    <span key={item} className='skill-tag'>{item}</span>
                                     ))}
                                 </div>
 

@@ -37,7 +37,7 @@ export default function ProjectCard({ project, isAdmin, index, setActiveCard, se
                     <div className='card-footer'>
                         <div className="skill-list">
                             {project.skills.map((item) => (
-                            <span key={item}>{item}</span>
+                            <span className='skill-tag' key={item}>{item}</span>
                             ))}
                         </div>
 

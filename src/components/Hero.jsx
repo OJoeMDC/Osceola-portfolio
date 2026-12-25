@@ -15,14 +15,14 @@ export default function Hero({ projects, categories }) {
                 <div className="hero-buttons">
                   <button onClick={() => 
                     document.getElementById("projects")?.scrollIntoView({behavior: "smooth"},
-                    )} className="primary-button"
+                    )} className="primary-button hoverable"
                     >
                       View Projects
                   </button>
     
                   <button onClick={() => 
                     document.getElementById("contact")?.scrollIntoView({behavior: "smooth",}
-                    )} className="secondary-button"
+                    )} className="secondary-button hoverable"
                     >
                       Contact Me
                     </button>

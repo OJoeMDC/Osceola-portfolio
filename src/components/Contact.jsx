@@ -7,8 +7,8 @@ export default function Contact() {
             I’m growing my skills through real projects and looking for opportunities to apply them in practical environments.
           </p>
           <div className="contact-buttons">
-            <a className="email-button" href="mailto:ojoe.mdc@gmail.com">Email Me</a>
-            <a className="linkedin-button" href="https://www.linkedin.com/in/osceola-martin-del-campo-0ab1b6328">LinkedIn</a>
+            <a className="secondary-button hoverable" href="mailto:ojoe.mdc@gmail.com">Email Me</a>
+            <a className="linkedin-button hoverable" href="https://www.linkedin.com/in/osceola-martin-del-campo-0ab1b6328">LinkedIn</a>
           </div>
         </div>
       </section>
