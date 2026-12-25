@@ -9,7 +9,7 @@ export default function ProjectCard({ project, isAdmin, index, setActiveCard, se
     : [project.type];
     return (
                 <article 
-                    className={`project-card ${isAdmin ? "draggable" : ""}`}
+                    className={`project-card ${isAdmin ? "draggable hoverable" : ""}`}
                     key={index}
                     draggable={isAdmin}
                     onDragStart={() => setActiveCard(index)}

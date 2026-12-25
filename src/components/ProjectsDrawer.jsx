@@ -33,7 +33,7 @@ export default function ProjectsDrawer({ projects, editingProject, setEditingPro
                 ) : (
                     projects.map((project, index) => (
                         <div 
-                        className='small-project-card' 
+                        className={`small-project-card ${isAdmin ? 'hoverable' : ''}`}
                         key={index}
                         onClick={() => { if (isAdmin) {setEditingProject(project)} } }>
                             <div className='small-card-title-container'>

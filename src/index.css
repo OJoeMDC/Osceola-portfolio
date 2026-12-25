@@ -109,3 +109,14 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.hoverable {
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.hoverable:hover {
+  transform: translateY(-3px);
+  border-color: var(--colorMain);
+  z-index: auto;
+  cursor: pointer;
+}

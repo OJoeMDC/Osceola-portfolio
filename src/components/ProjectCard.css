@@ -21,12 +21,6 @@
     border: 1px solid #111;
 }
 
-.project-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--colorMain);
-  z-index: auto;
-}
-
 .project-buttons button {
   margin-left: 12px;
   margin-right: 12px;
